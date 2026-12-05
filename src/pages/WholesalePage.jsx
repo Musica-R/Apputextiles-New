@@ -252,19 +252,39 @@ export default function WholesalePage() {
                             ? `${formatINR(tierPrice)} / piece at this tier`
                             : `${formatINR(getWholesaleBasePrice(product))} base price / piece`}
                         </p>
-                        <label>
-                          Quantity
-                          <input
-                            type="number"
-                            min="0"
-                            step="1"
-                            value={quantity}
-                            aria-label={`Quantity for ${product.name}`}
-                            onChange={(event) =>
-                              updateQuantity(product.id, event.target.value)
-                            }
-                          />
-                        </label>
+                        <div className="wholesale-qty">
+                          <span className="wholesale-qty-label">Quantity</span>
+                          <div className="wholesale-qty-stepper">
+                            <button
+                              type="button"
+                              className="wholesale-qty-btn"
+                              aria-label={`Decrease quantity for ${product.name}`}
+                              onClick={() => updateQuantity(product.id, quantity - 1)}
+                              disabled={quantity <= 0}
+                            >
+                              −
+                            </button>
+                            <input
+                              type="number"
+                              inputMode="numeric"
+                              min="0"
+                              step="1"
+                              value={quantity}
+                              aria-label={`Quantity for ${product.name}`}
+                              onChange={(event) =>
+                                updateQuantity(product.id, event.target.value)
+                              }
+                            />
+                            <button
+                              type="button"
+                              className="wholesale-qty-btn"
+                              aria-label={`Increase quantity for ${product.name}`}
+                              onClick={() => updateQuantity(product.id, quantity + 1)}
+                            >
+                              +
+                            </button>
+                          </div>
+                        </div>
                       </div>
                     </article>
                   );
