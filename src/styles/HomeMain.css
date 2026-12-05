@@ -1,0 +1,606 @@
+/* ===== MAIN HERO SECTION — full-bleed banner ===== */
+.main-hero {
+  position: relative;
+  width: 100%;
+  min-height: 93vh;
+  overflow: hidden;
+}
+
+/* ===== BACKGROUND SLIDER LAYER ===== */
+.hero-bg-slider {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 93vh;
+  will-change: transform;
+}
+
+.hero-bg-slider .main-swiper,
+.hero-bg-slider .swiper-wrapper,
+.hero-bg-slider .swiper-slide {
+  width: 100%;
+  height: 100%;
+}
+
+.main-swiper {
+  width: 100%;
+  height: 100%;
+  min-height: 90vh;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+/* Slide */
+.main-slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 90vh;
+}
+
+/* Image fills the slide completely, framed to keep the FULL shirt
+   in view (head-to-hem) rather than cropping at the waist */
+.main-slide img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+/* ===== GRADIENT OVERLAY — dark on the right where the copy sits,
+   clear on the left where the model/shirt is, like the reference ===== */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    100deg,
+    rgba(17, 17, 17, 0) 0%,
+    rgba(17, 17, 17, 0.05) 40%,
+    rgba(17, 17, 17, 0.35) 62%,
+    rgba(17, 17, 17, 0.6) 100%
+  );
+}
+
+/* ===== SWIPER PAGINATION ===== */
+.swiper-pagination {
+  z-index: 3;
+}
+
+.swiper-pagination-bullet {
+  background: #e6d3bd;
+  opacity: 0.7;
+}
+
+.swiper-pagination-bullet-active {
+  background: #fff;
+  opacity: 1;
+}
+
+/* ===== CUSTOM ROUND NAV ARROWS (reference-style) ===== */
+.hero-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  color: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.hero-nav:hover {
+  background: #fff;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.hero-nav-prev {
+  left: 24px;
+}
+
+.hero-nav-next {
+  right: 24px;
+}
+
+/* ===== FOREGROUND CONTAINER — text anchored to the RIGHT of the frame ===== */
+.main-hero-container {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  left: 0;
+  right: 0;
+  padding: 0 60px;
+}
+
+/* ===== TEXT CONTENT — no glass card, sits directly on the photo
+   with a soft drop-shadow for legibility, right-aligned ===== */
+.main-hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 18px;
+  max-width: 480px;
+  color: #fff;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: #111111;
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  width: fit-content;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.main-hero-title {
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.18;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  letter-spacing: 1px;
+  color: #fff;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+.main-hero-title span {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  letter-spacing: 1px;
+  color: #e6d3bd; /* warm gold accent */
+}
+
+/* Divider line under the title, like the reference banner */
+.hero-divider {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.main-hero-desc {
+  font-size: 17px;
+  line-height: 1.5;
+  color: #f1ebe3;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== BUTTONS ===== */
+.main-hero-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 13px 28px;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+/* White pill, red text — matches the reference "SHOP NOW" button */
+.btn-primary {
+  background: #fff;
+  color: #111111;
+}
+
+.btn-primary:hover {
+  background: #e6d3bd;
+}
+
+.btn-secondary {
+  border: 2px solid #fff;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+.btn-secondary:hover {
+  background: #fff;
+  color: #111111;
+}
+
+/* Trust line */
+.hero-trust {
+  font-size: 14px;
+  color: #f1ebe3;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================================
+   SHOP BY CATEGORY — circular thumbnails row
+========================================================= */
+.category-section {
+  padding: 64px 24px 0px;
+  background: #faf7f2;
+  text-align: center;
+}
+
+.category-heading {
+  max-width: 640px;
+  margin: 0 auto 40px;
+}
+
+.category-eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #111111;
+  margin-bottom: 10px;
+}
+
+.category-title {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 34px;
+  color: #111111;
+  margin: 0 0 10px;
+}
+
+.category-subtitle {
+  font-size: 15px;
+  color: #6b665f;
+}
+
+.category-grid {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 36px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.category-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  width: 130px;
+}
+
+.category-circle {
+  display: block;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, #111111, #e6d3bd);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 14px rgba(17, 17, 17, 0.15);
+}
+
+.category-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #faf7f2;
+  display: block;
+}
+
+.category-item:hover .category-circle {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(17, 17, 17, 0.28);
+}
+
+.category-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111111;
+}
+
+/* =========================
+   LAPTOP / TABLET - ≤1024px
+========================= */
+@media (max-width: 1024px) {
+
+  .main-hero,
+  .hero-bg-slider,
+  .main-swiper,
+  .main-slide {
+    min-height: 80vh;
+  }
+
+  .main-hero-container {
+    padding: 0 36px;
+  }
+
+  .main-hero-title {
+    font-size: 40px;
+  }
+
+  .main-hero-desc {
+    font-size: 16px;
+  }
+
+  .main-hero-text {
+    max-width: 420px;
+  }
+
+  .hero-nav {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero-nav-prev {
+    left: 16px;
+  }
+
+  .hero-nav-next {
+    right: 16px;
+  }
+
+  .category-grid {
+    gap: 26px;
+  }
+
+  .category-circle {
+    width: 104px;
+    height: 104px;
+  }
+}
+
+/* =========================
+   TABLET - ≤768px
+========================= */
+@media (max-width: 768px) {
+
+  .main-hero,
+  .hero-bg-slider,
+  .main-swiper,
+  .main-slide {
+    min-height: 74vh;
+  }
+
+  .main-hero-container {
+    justify-content: center;
+    padding: 0 20px;
+  }
+
+  .main-hero-text {
+    max-width: 100%;
+    text-align: center;
+    align-items: center;
+  }
+
+  .hero-divider {
+    margin: 0 auto;
+  }
+
+  .main-hero-title {
+    font-size: 32px;
+    line-height: 1.3;
+  }
+
+  .main-hero-desc {
+    font-size: 15px;
+  }
+
+  .main-hero-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Darken evenly behind centered text on smaller screens */
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(17, 17, 17, 0.2) 0%,
+      rgba(17, 17, 17, 0.55) 60%,
+      rgba(17, 17, 17, 0.7) 100%
+    );
+  }
+
+  .category-section {
+    padding: 48px 0px 56px;
+  }
+
+  .category-title {
+    font-size: 28px;
+  }
+
+  /* Straight horizontal scrolling row instead of wrapping grid */
+  .category-heading {
+    padding: 0 16px;
+  }
+
+  .category-grid {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    gap: 20px;
+    padding: 4px 16px 16px;
+    margin: 0;
+    scrollbar-width: none; /* firefox */
+  }
+
+  .category-grid::-webkit-scrollbar {
+    display: none; /* chrome/safari */
+  }
+
+  .category-item {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    width: 96px;
+  }
+
+  .category-circle {
+    width: 88px;
+    height: 88px;
+  }
+
+  .category-label {
+    font-size: 12.5px;
+  }
+}
+
+/* =========================
+   MOBILE - ≤480px
+========================= */
+@media (max-width: 480px) {
+
+  /* Taller frame + object-position tuned so the FULL shirt
+     (head to hem) stays visible instead of being cropped */
+  .main-hero,
+  .hero-bg-slider,
+  .main-swiper,
+  .main-slide {
+    min-height: 88vh;
+  }
+
+  .main-slide img {
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .main-hero-container {
+    padding: 0 16px;
+    align-items: flex-end;
+    padding-bottom: 28px;
+  }
+
+  .main-hero-text {
+    gap: 10px;
+    max-width: 100%;
+  }
+
+  /* Small, soft gradient just behind the text block so the shirt
+     photo itself stays fully visible above it */
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(17, 17, 17, 0) 0%,
+      rgba(17, 17, 17, 0) 55%,
+      rgba(17, 17, 17, 0.55) 78%,
+      rgba(17, 17, 17, 0.82) 100%
+    );
+  }
+
+  .hero-badge {
+    font-size: 10.5px;
+    padding: 5px 12px;
+  }
+
+  .main-hero-title {
+    font-size: 20px;
+    line-height: 1.3;
+    letter-spacing: 0.4px;
+  }
+
+  .hero-divider {
+    max-width: 200px;
+  }
+
+  .main-hero-desc {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .main-hero-actions {
+    flex-direction: row;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    flex: 1;
+    text-align: center;
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+
+  .hero-trust {
+    font-size: 10px;
+  }
+
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transform: none;
+  }
+
+  .hero-nav {
+    width: 30px;
+    height: 30px;
+    top: 44%;
+  }
+
+  .swiper-pagination-bullet {
+    width: 6px;
+    height: 6px;
+  }
+
+  /* Category section: compact straight-line horizontal scroller,
+     swipeable with a finger like a small carousel */
+  .category-section {
+    padding: 26px 0 0px;
+  }
+
+  .category-eyebrow {
+    font-size: 11px;
+  }
+
+  .category-title {
+    font-size: 21px;
+  }
+
+  .category-subtitle {
+    font-size: 12.5px;
+    padding: 0 20px;
+  }
+
+  .category-grid {
+    gap: 14px;
+    padding: 4px 14px 12px;
+  }
+
+  .category-item {
+    width: 76px;
+  }
+
+  .category-circle {
+    width: 70px;
+    height: 70px;
+    padding: 3px;
+  }
+
+  .category-label {
+    font-size: 10.5px;
+  }
+}

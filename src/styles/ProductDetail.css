@@ -1,0 +1,662 @@
+/* ============================================================
+   Blue Star Mens Wear — Product Detail
+   A quiet, editorial layout built for the shirt itself: a large
+   uninterrupted photograph, a serif title with room to breathe,
+   and information laid out as a simple list rather than boxes.
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --ink: #111111;
+  --ink-soft: #6b665f;
+  --stone: #a8a196;
+  --paper: #faf7f2;
+  --paper-deep: #f1ebe3;
+  --maroon: #111111;
+  --maroon-deep: #000000;
+  --gold: #b8895f;
+  --hairline: #e6ddd0;
+  --success: #2e7d32;
+  --warning: #a9701f;
+  --danger: #a53a3a;
+}
+
+.product-detail-page {
+  min-height: 80vh;
+  background: var(--paper);
+  padding: 56px 24px 96px;
+}
+
+.product-detail-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  animation: fadeInPage 0.4s ease;
+}
+
+@keyframes fadeInPage {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.product-detail-loading {
+  text-align: center;
+  color: var(--ink-soft);
+  padding: 5rem 0;
+  font-family: "Inter", sans-serif;
+}
+
+.product-detail-back-btn {
+  background: none;
+  color: var(--ink-soft);
+  border: none;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.product-detail-back-btn:hover {
+  color: var(--maroon);
+  transform: translateX(-2px);
+}
+
+.product-detail-body {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+/* ---------------- Image column ---------------- */
+
+.product-detail-image-container {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--paper-deep);
+  aspect-ratio: 4 / 5;
+}
+
+.product-detail-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.product-detail-image-container.is-out-of-stock .product-detail-image {
+  filter: grayscale(55%);
+  opacity: 0.55;
+}
+
+/* Ribbon-style badges laid directly on the photograph — no card,
+   no shadow, just a flag of colour with generous letterspacing. */
+.product-detail-image-badge {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  padding: 0.5rem 1.1rem 0.5rem 1rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+.product-detail-image-badge.discount {
+  background: var(--maroon);
+  border-radius: 0 3px 3px 0;
+}
+
+.product-detail-image-badge.oos {
+  left: auto;
+  right: 20px;
+  top: 20px;
+  background: var(--ink);
+  border-radius: 3px;
+}
+
+.product-detail-thumbnail-row {
+  display: flex;
+  gap: 14px;
+  margin-top: 16px;
+  flex-wrap: wrap;   /* add this */
+}
+
+.product-detail-shipping-note {
+  font-family: "Inter", sans-serif;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin: -0.9rem 0 1.4rem;
+}
+
+.product-detail-thumbnail-btn {
+  width: 64px;
+  height: 78px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: var(--paper-deep);
+  flex-shrink: 0;
+  position: relative;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+.product-detail-thumbnail-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-detail-thumbnail-btn:hover {
+  opacity: 0.85;
+}
+
+.product-detail-thumbnail-btn.active {
+  opacity: 1;
+}
+
+.product-detail-thumbnail-btn.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--maroon);
+}
+
+/* ---------------- Details column ---------------- */
+
+.product-detail-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-detail-category {
+  font-family: "Inter", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--maroon);
+  margin: 0 0 0.6rem;
+}
+
+.product-detail-title {
+  font-family: "Playfair Display", serif;
+  font-size: 2.4rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 0.9rem;
+  line-height: 1.15;
+}
+
+.product-detail-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-bottom: 1.1rem;
+}
+
+.star {
+  font-size: 1rem;
+  opacity: 0.28;
+}
+
+.star.filled {
+  opacity: 1;
+}
+
+.rating-number {
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-left: 0.5rem;
+}
+
+.product-detail-color-label {
+  font-family: "Inter", sans-serif;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin: 0 0 1.1rem;
+}
+
+.product-detail-color-label strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.product-detail-description {
+  font-family: "Inter", sans-serif;
+  color: var(--ink-soft);
+  line-height: 1.7;
+  font-size: 0.95rem;
+  max-width: 46ch;
+  margin: 0 0 1.6rem;
+}
+
+/* Price sits on its own, no card, a hairline above and below */
+.product-detail-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  padding: 1.3rem 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 1.4rem;
+}
+
+.product-detail-price {
+  font-family: "Playfair Display", serif;
+  font-size: 2.1rem;
+  font-weight: 400;
+  color: var(--maroon);
+  transition: color 0.2s ease;
+}
+
+.product-detail-price-original {
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+  color: var(--stone);
+  text-decoration: line-through;
+}
+
+.product-detail-discount-badge {
+  font-family: "Inter", sans-serif;
+  background: none;
+  border: 1px solid var(--gold);
+  color: var(--maroon-deep);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+  animation: fadeInPage 0.25s ease;
+}
+
+/* Specs — a plain list of rows separated by hairlines, not a boxed card */
+.product-detail-specs {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.4rem;
+}
+
+.product-detail-spec-row {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.product-detail-spec-row:first-child {
+  padding-top: 0;
+}
+
+.product-detail-spec-row strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Stock indicator */
+.product-detail-stock {
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--success);
+  margin: 0 0 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.product-detail-stock::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.product-detail-stock.low-stock {
+  color: var(--warning);
+}
+
+.product-detail-stock.low-stock::before {
+  background: var(--warning);
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+
+.product-detail-stock.out-of-stock {
+  color: var(--danger);
+}
+
+.product-detail-stock.out-of-stock::before {
+  background: var(--danger);
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-detail-stock.low-stock::before {
+    animation: none;
+  }
+}
+
+/* Quantity */
+.product-detail-quantity {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 1.3rem;
+}
+
+.product-detail-quantity label {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid var(--hairline);
+  padding: 0.35rem 0.9rem;
+  border-radius: 30px;
+}
+
+.qty-btn {
+  background: none;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.qty-btn:hover:not(:disabled) {
+  background: var(--maroon);
+  color: white;
+}
+
+.qty-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.qty-value {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  min-width: 24px;
+  text-align: center;
+  color: var(--ink);
+}
+
+/* Add to Cart */
+.product-detail-add-to-cart {
+  background: var(--maroon);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 4px;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
+  align-self: flex-start;
+}
+
+.product-detail-add-to-cart:hover:not(:disabled) {
+  background: var(--maroon-deep);
+  transform: translateY(-2px);
+}
+
+.product-detail-add-to-cart:disabled {
+  background: var(--stone);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------------- You Might Also Like ---------------- */
+
+.product-detail-related {
+  padding: 3rem 0 0;
+  margin-top: 3.5rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.product-detail-related-title {
+  font-family: "Playfair Display", serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 1.5rem;
+}
+
+.product-detail-related-loading {
+  font-family: "Inter", sans-serif;
+  color: var(--stone);
+  font-size: 0.9rem;
+}
+
+.product-detail-related-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.product-detail-related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+}
+
+.product-detail-related-image-wrap {
+  position: relative;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+
+.product-detail-related-image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease, filter 0.3s ease, opacity 0.3s ease;
+}
+
+.product-detail-related-card:hover .product-detail-related-image {
+  transform: scale(1.04);
+}
+
+.product-detail-related-image-wrap.is-out-of-stock .product-detail-related-image {
+  filter: grayscale(55%);
+  opacity: 0.55;
+}
+
+.product-detail-related-oos-tag {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 0.25rem 0.5rem;
+  border-radius: 2px;
+}
+
+.product-detail-related-name {
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  color: var(--ink);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-detail-related-price {
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  color: var(--maroon);
+  font-weight: 600;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .product-detail-body {
+    gap: 2.5rem;
+  }
+  .product-detail-title {
+    font-size: 2rem;
+  }
+  .product-detail-price {
+    font-size: 1.9rem;
+  }
+  .product-detail-related-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .product-detail-page {
+    padding: 28px 16px 64px;
+  }
+
+  .product-detail-body {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .product-detail-title {
+    font-size: 1.6rem;
+  }
+
+  .star {
+    font-size: 0.9rem;
+  }
+
+  .product-detail-description {
+    font-size: 0.875rem;
+    max-width: none;
+  }
+
+  .product-detail-price {
+    font-size: 1.6rem;
+  }
+
+  .product-detail-price-original {
+    font-size: 0.95rem;
+  }
+
+  .product-detail-add-to-cart {
+    width: 100%;
+    padding: 0.95rem 0;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  .product-detail-related-title {
+    font-size: 1.15rem;
+  }
+
+  .product-detail-related-name {
+    font-size: 0.75rem;
+  }
+
+  .product-detail-related-price {
+    font-size: 0.78rem;
+  }
+
+  .product-detail-related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+/* ---- Shirt info: sizes + sleeve chips ---- */
+.product-detail-shirt-info {
+  margin: 14px 0 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shirt-info-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.shirt-info-label {
+  min-width: 56px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.shirt-info-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.shirt-chip {
+  min-width: 42px;
+  padding: 6px 12px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+}
+
+.shirt-chip.wide {
+  padding: 6px 14px;
+}

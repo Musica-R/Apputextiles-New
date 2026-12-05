@@ -1,0 +1,594 @@
+/* ============================================================
+   Blue Star Mens Wear – Auth Page
+   White/ivory replaces the gold accents from the reference layout
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  position: relative; /* anchors any absolutely-positioned overflow so it can't escape */
+  margin: 0;
+}
+
+/* Bulletproof net: catches overflow from sibling components (banner, nav, etc.)
+   that live outside .lav-auth-page and aren't covered by this file.
+   #root / #app is the typical React mount point — adjust the selector to match yours. */
+#root,
+#app,
+.app {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Generic safety net for scrolling ticker/marquee banners: if the banner's own
+   wrapper is missing overflow:hidden, target it here by its likely class names.
+   Replace with your actual banner class if different. */
+.promo-banner,
+.announcement-bar,
+.marquee,
+.ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+  max-width: 100vw;
+}
+
+.lav-auth-page {
+  min-height: 100vh;
+  display: flex;
+  background: #f7f3ed;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* ---------------- LEFT BRAND PANEL ---------------- */
+.lav-auth-left {
+  position: relative;
+  flex: 1 1 60%;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.lotus{
+  font-size: 30px;
+  color: white;
+  font-weight: 600;
+}
+.lav-auth-left-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.lav-auth-left-content {
+  position: relative;
+  z-index: 1;
+  padding: 60px 64px;
+  color: #fff;
+  max-width: 560px;
+}
+
+.lav-auth-brandmark {
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.lav-auth-heading {
+  font-family: "Playfair Display", serif;
+  font-size: 46px;
+  line-height: 1.15;
+  font-weight: 500;
+  color: #fdfdfd;
+  margin: 0 0 18px;
+}
+
+.lav-auth-divider {
+  display: block;
+  width: 70px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.7);
+  margin-bottom: 20px;
+}
+
+.lav-auth-subtext {
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 40px;
+}
+
+.lav-features-row {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.lav-feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
+  width: 84px;
+}
+
+.lav-feature-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.lav-feature-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------------- RIGHT FORM PANEL ---------------- */
+.lav-auth-right {
+  flex: 1 1 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.lav-login-card {
+  background: #fff;
+  width: 100%;
+  max-width: 440px;
+  padding: 44px 40px 36px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+.lav-card-logo-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.lav-card-logo-line {
+  flex: 1;
+  max-width: 60px;
+  height: 1px;
+  background: #e3d9d0;
+}
+
+.lav-card-logo-circle {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px #e6ddd0;
+}
+
+.lav-card-title {
+  font-size: 26px;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  color: #111111;
+  margin: 0 0 6px;
+}
+
+.lav-card-subtitle {
+  font-size: 14px;
+  color: #7a7a7a;
+  margin: 0 0 28px;
+}
+
+/* ---------------- Inputs ---------------- */
+.lav-login-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.lav-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  border: 1.5px solid #e4e0dc;
+  background: #fff;
+  transition: all 0.2s ease;
+}
+
+.lav-input-group:focus-within {
+  border-color: #111111;
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.12);
+}
+
+.lav-input-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  color: #9a9a9a;
+  flex-shrink: 0;
+}
+
+.lav-input-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.lav-input-group input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 13px 12px 13px 0;
+  font-size: 15px;
+  color: #333;
+}
+
+.lav-input-eye {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9a9a9a;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+}
+
+.lav-input-eye svg {
+  width: 18px;
+  height: 18px;
+}
+
+.lav-forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: -6px 0 18px;
+}
+
+.lav-forgot-link {
+  font-size: 13px;
+  color: #111111;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------------- Buttons ---------------- */
+.lav-submit-btn {
+  width: 100%;
+  padding: 13px;
+  border-radius: 12px;
+  border: none;
+  background: #111111;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.lav-submit-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: #fff;
+}
+
+.lav-submit-btn:hover {
+  background: #8a5a3b;
+}
+
+/* ---------------- Divider ---------------- */
+.lav-or-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #9a9a9a;
+  font-size: 13px;
+  margin: 26px 0 18px;
+}
+
+.lav-or-divider::before,
+.lav-or-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e6ddd0;
+}
+
+.lav-or-divider span {
+  padding: 0 14px;
+}
+
+/* ---------------- Social buttons ---------------- */
+.lav-social-row {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.lav-social-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px;
+  border-radius: 12px;
+  border: 1.5px solid #e4e0dc;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lav-social-btn:hover {
+  border-color: #d6cfc8;
+  background: #fafafa;
+}
+
+/* ---------------- Toggle text ---------------- */
+.lav-login-toggle-text {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #555;
+}
+
+.lav-login-color {
+  color: #111111;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 900px) {
+  .lav-auth-left {
+    display: none;
+  }
+  .lav-auth-right {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .lav-auth-right {
+    padding: 24px 14px;
+  }
+  .lav-login-card {
+    width: 100%;
+    padding: 32px 22px;
+  }
+  .lav-card-logo-circle {
+    width: 48px;
+    height: 48px;
+  }
+  .lav-card-title {
+    font-size: 23px;
+  }
+}
+
+/* ---------------- Mobile (≤425px) ---------------- */
+@media (max-width: 425px) {
+  
+  .lav-login-card {
+    padding: 28px 5px 24px;
+    border-radius: 16px;
+  }
+  .lav-auth-right{
+    padding: 20px 0px;
+  }
+
+  .lav-input-eye{
+   display: none;
+  }
+
+  .lav-card-logo-row {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .lav-card-logo-line {
+    max-width: 44px;
+  }
+
+  .lav-card-logo-circle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .lav-card-title {
+    font-size: 21px;
+  }
+
+  .lav-card-subtitle {
+    font-size: 13px;
+    margin-bottom: 22px;
+  }
+
+  .lav-input-group {
+    margin-bottom: 13px;
+  }
+
+  .lav-input-icon {
+    width: 40px;
+  }
+  .lav-login-card {
+    width: 90%;
+  }
+
+  .lav-input-group input {
+    /* 16px prevents iOS Safari auto-zoom on focus */
+    font-size: 16px;
+    padding: 12px 0px 12px 0;
+  }
+  
+  .lav-forgot-row {
+    margin: 5px 0 16px;
+  }
+
+  .lav-forgot-link {
+    font-size: 12.5px;
+  }
+
+  .lav-submit-btn {
+    padding: 12px;
+    font-size: 15px;
+  }
+
+  .lav-or-divider {
+    margin: 22px 0 16px;
+    font-size: 12.5px;
+  }
+
+  .lav-social-row {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .lav-social-btn {
+    padding: 10px;
+    font-size: 13.5px;
+  }
+
+  .lav-login-toggle-text {
+    font-size: 13px;
+  }
+
+}
+
+/* ---------------- Small phones (≤360px, incl. 320px) ---------------- */
+@media (max-width: 360px) {
+  .lav-auth-page {
+    display: block; /* avoid flex-shrink rounding issues on very narrow viewports */
+  }
+
+  .lav-auth-right {
+    padding: 18px 10px;
+    min-height: 100vh;
+  }
+
+  .lav-login-card {
+    padding: 26px 16px 22px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .lav-card-logo-row {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .lav-card-logo-line {
+    max-width: 36px;
+  }
+
+  .lav-card-logo-circle {
+    width: 42px;
+    height: 42px;
+    border-width: 2px;
+  }
+
+  .lav-card-title {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+
+  .lav-card-subtitle {
+    font-size: 12.5px;
+    margin-bottom: 20px;
+  }
+
+  .lav-input-group {
+    margin-bottom: 12px;
+    border-radius: 10px;
+  }
+
+  .lav-input-icon {
+    width: 38px;
+  }
+
+  .lav-input-icon svg,
+  .lav-input-eye svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .lav-input-group input {
+    /* 16px prevents iOS Safari auto-zoom on focus */
+    font-size: 16px;
+    padding: 11px 8px 11px 0;
+  }
+
+  .lav-input-eye {
+    padding: 0 10px;
+    display: none;
+  }
+
+  .lav-forgot-row {
+    margin: -4px 0 14px;
+  }
+
+  .lav-forgot-link {
+    font-size: 12px;
+  }
+
+  .lav-submit-btn {
+    padding: 11px;
+    font-size: 14.5px;
+    border-radius: 10px;
+  }
+
+  .lav-or-divider {
+    margin: 20px 0 14px;
+    font-size: 12px;
+  }
+
+  /* Stack social buttons instead of squeezing them side by side */
+  .lav-social-row {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .lav-social-btn {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .lav-login-toggle-text {
+    font-size: 12.5px;
+  }
+  
+}

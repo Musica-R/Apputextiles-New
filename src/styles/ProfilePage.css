@@ -1,0 +1,742 @@
+.lav-profile-page {
+  display: flex;
+  min-height: calc(100vh - 120px);
+  max-width: 1200px;
+  margin: 120px auto;
+  gap: 30px;
+  padding: 0 20px;
+  font-family: "Inter", sans-serif;
+}
+
+/* ================= Sidebar ================= */
+.lav-profile-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  padding: 0 20px 20px;
+  text-align: center;
+  height: fit-content;
+  overflow: hidden;
+}
+
+.lav-profile-avatar-wrap {
+  background: linear-gradient(180deg, #111111 0%, #000000 100%);
+  margin: 0 -20px 14px;
+  padding: 30px 20px 40px;
+  border-radius: 0 0 50% 50% / 0 0 30px 30px;
+}
+
+.lav-profile-avatar {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: #000000;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+.lav-profile-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2a2a2a;
+  margin: 0 0 4px;
+}
+
+.lav-profile-email {
+  font-size: 13px;
+  color: #777;
+  margin: 0 0 24px;
+  word-break: break-word;
+}
+
+.lav-profile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lav-profile-nav-item {
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #444;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lav-profile-nav-item:disabled {
+  cursor: default;
+  color: #666;
+}
+
+.lav-profile-nav-icon {
+  width: 18px;
+  display: inline-flex;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.lav-profile-nav-item:not(:disabled):hover {
+  background: #f3ede4;
+}
+
+.lav-profile-nav-item.active {
+  background: #111111;
+  color: #fff;
+}
+
+.lav-profile-logout {
+  margin-top: 12px;
+  color: #111111;
+  border-top: 1px solid #eee;
+  padding-top: 16px;
+}
+
+/* ================= Content ================= */
+.lav-profile-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---- Hero banner (gold swapped for white) ---- */
+.lav-profile-hero {
+  position: relative;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  padding: 34px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  min-height: 140px;
+}
+
+.lav-profile-hero-text h1 {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: #111111;
+  font-size: 34px;
+  margin: 0 0 10px;
+}
+
+.lav-profile-hero-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.lav-profile-hero-divider span {
+  width: 34px;
+  height: 1px;
+  background: #dcc4a6;
+}
+
+.lav-profile-hero-divider i {
+  color: #b8895f;
+  font-style: normal;
+  font-size: 12px;
+}
+
+.lav-profile-hero-text p {
+  color: #666;
+  font-size: 14px;
+  margin: 0;
+}
+
+.lav-profile-hero-image {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 340px;
+  height: 100%;
+  background-image:
+    linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0) 40%),
+    url("https://images.unsplash.com/photo-1603252109612-24fa03d145c8?auto=format&fit=crop&w=900&q=80");
+  background-size: cover;
+  background-position: center right;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 35%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 35%);
+}
+
+/* ---- Main grid: profile card + overview panel ---- */
+.lav-profile-main-grid {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.lav-profile-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  padding: 30px;
+}
+
+.lav-profile-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.lav-profile-card h2 {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: #111111;
+  margin: 0;
+  font-size: 20px;
+}
+
+.lav-profile-edit-btn {
+  background: transparent;
+  border: 1px solid #111111;
+  color: #111111;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lav-profile-edit-btn:hover {
+  background: #111111;
+  color: #fff;
+}
+
+.lav-profile-field {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.lav-profile-field:last-child {
+  border-bottom: none;
+}
+
+.lav-profile-field > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lav-profile-field-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #f3ede4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  color: #111111;
+  font-size: 20px;
+}
+
+.lav-profile-label {
+  color: #888;
+  font-size: 13px;
+}
+
+.lav-profile-value {
+  color: #2a2a2a;
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.lav-profile-status {
+  color: #777;
+  font-size: 14px;
+  padding: 20px 0;
+}
+
+.lav-profile-error {
+  color: #c0392b;
+}
+
+.lav-profile-booking-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lav-profile-booking-item {
+  border: 1px solid #efe8df;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.lav-profile-booking-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  color: #2a2a2a;
+  margin-bottom: 6px;
+}
+
+.lav-profile-booking-status {
+  color: #111111;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.lav-profile-booking-details {
+  display: flex;
+  justify-content: space-between;
+  color: #777;
+  font-size: 14px;
+}
+
+/* ---- Account overview panel ---- */
+.lav-profile-overview {
+  width: 280px;
+  flex-shrink: 0;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  padding: 13px;
+}
+
+.lav-profile-overview h2 {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: #111111;
+  font-size: 18px;
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lav-profile-overview-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #faf7f6;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.lav-profile-overview-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lav-profile-overview-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  background: #efe8df;
+}
+
+.lav-icon-pink {
+  background: #f1ebe3;
+}
+
+.lav-icon-peach {
+  background: #f1e4d3;
+}
+
+.lav-icon-mint {
+  background: #dff2ea;
+}
+
+/* ---- Thank you / trust banner ---- */
+.lav-profile-thankyou {
+  background: #f6f1ea;
+  border-radius: 16px;
+  padding: 26px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.lav-profile-thankyou-main {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.lav-profile-crown {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #111111;
+  color: #d9b48a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.lav-profile-thankyou-main p {
+  margin: 0;
+  color: #333;
+  font-size: 14px;
+}
+
+.lav-profile-thankyou-main h3 {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: #111111;
+  margin: 2px 0 6px;
+  font-size: 20px;
+}
+
+.lav-profile-thankyou-sub {
+  color: #777 !important;
+  font-size: 13px !important;
+}
+
+.lav-profile-perks {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.lav-profile-perk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  min-width: 120px;
+}
+
+.lav-profile-perk span {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.lav-profile-perk strong {
+  color: #111111;
+  font-size: 14px;
+}
+
+.lav-profile-perk small {
+  color: #888;
+  font-size: 12px;
+}
+
+/* ---- Edit Profile modal ---- */
+.lav-profile-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.lav-profile-modal {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px 30px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.lav-profile-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.lav-profile-modal-header h2 {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: #111111;
+  margin: 0;
+  font-size: 20px;
+}
+
+.lav-profile-modal-close {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  color: #777;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.lav-profile-success {
+  color: #2e7d32;
+}
+
+.lav-profile-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.lav-profile-form-field-full {
+  grid-column: 1 / -1;
+}
+
+.lav-profile-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lav-profile-form-field label {
+  font-size: 13px;
+  color: #888;
+}
+
+.lav-profile-form-field input {
+  border: 1px solid #e6ddd0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #333;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.lav-profile-form-field input:focus {
+  border-color: #111111;
+}
+
+.lav-profile-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.lav-profile-cancel-btn {
+  background: transparent;
+  border: 1px solid #ddd;
+  color: #555;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.lav-profile-save-btn {
+  background: #111111;
+  border: none;
+  color: #fff;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lav-profile-save-btn:disabled,
+.lav-profile-cancel-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.lav-icon-plain {
+  background: transparent !important;
+}
+
+.lav-profile-booking-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.lav-profile-booking-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lav-profile-booking-thumb {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #f6f1ea;
+}
+
+.lav-profile-booking-line-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lav-profile-booking-line-name {
+  font-size: 14px;
+  color: #2a2a2a;
+  font-weight: 500;
+}
+
+.lav-profile-booking-line-meta {
+  font-size: 12px;
+  color: #888;
+}
+
+.lav-profile-booking-line-price {
+  font-size: 14px;
+  color: #2a2a2a;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.lav-profile-booking-shipto {
+  font-size: 12px;
+  color: #999;
+  border-top: 1px dashed #efe8df;
+  padding-top: 8px;
+  margin-top: 4px;
+}
+
+/* ---- Issue Reports tab ---- */
+.lav-profile-issue-status {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.lav-issue-pending {
+  background: #f1e7d6;
+  color: #b8860b;
+}
+
+.lav-issue-in_progress {
+  background: #e3edfb;
+  color: #2b5fad;
+}
+
+.lav-issue-resolved {
+  background: #dff2ea;
+  color: #1f7a4d;
+}
+
+.lav-issue-rejected,
+.lav-issue-closed {
+  background: #fbe3e3;
+  color: #b8362f;
+}
+
+.lav-profile-issue-message {
+  color: #555;
+  font-size: 13px;
+  margin: 4px 0 10px;
+  line-height: 1.5;
+}
+
+.lav-profile-issue-order {
+  border-top: 1px dashed #efe8df;
+  padding-top: 10px;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lav-profile-issue-order-label {
+  font-size: 12px;
+  color: #111111;
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .lav-profile-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 900px) {
+  .lav-profile-main-grid {
+    flex-direction: column;
+  }
+  .lav-profile-overview {
+    width: 100%;
+  }
+  .lav-profile-hero-image {
+    width: 220px;
+  }
+}
+
+@media (max-width: 700px) {
+  .lav-profile-page {
+    flex-direction: column;
+  }
+  .lav-profile-sidebar {
+    width: 100%;
+  }
+  .lav-profile-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+  }
+  .lav-profile-hero-image {
+    display: none;
+  }
+  .lav-profile-card{
+    padding: 4px;
+  }
+}

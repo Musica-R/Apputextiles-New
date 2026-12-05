@@ -1,0 +1,55 @@
+.wholesale-home-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1280px;
+  margin: 28px auto;
+  padding: 28px clamp(20px, 5vw, 56px);
+  border-radius: 14px;
+  background: linear-gradient(115deg, #241d18, #5b3e2d);
+  color: #fff;
+}
+
+.wholesale-home-banner span {
+  color: #d7ad87;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.wholesale-home-banner h2 {
+  margin: 7px 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+}
+
+.wholesale-home-banner p {
+  margin: 0;
+  color: #e8dfd7;
+  line-height: 1.5;
+}
+
+.wholesale-home-banner a {
+  flex-shrink: 0;
+  padding: 12px 18px;
+  border-radius: 24px;
+  background: #d5a77f;
+  color: #211a15;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.wholesale-home-banner a:hover {
+  background: #edc49f;
+}
+
+@media (max-width: 640px) {
+  .wholesale-home-banner {
+    align-items: flex-start;
+    flex-direction: column;
+    margin: 20px 14px;
+    padding: 24px 20px;
+  }
+}

@@ -1,0 +1,790 @@
+.product-section {
+  background: #f8f9fa;
+  padding: 0px 0px 50px;
+  overflow-x: hidden;
+  /* safety net: nothing in this section can force page-wide horizontal scroll */
+}
+
+.product-container {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* ==========================================================
+   Hero Banner
+   ========================================================== */
+.saree-banner {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  background: #f1ebe3;
+  margin-bottom: 32px;
+}
+
+.banner-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+      rgba(248, 240, 231, 0.95) 0%,
+      rgba(248, 240, 231, 0.75) 45%,
+      rgba(248, 240, 231, 0.15) 75%,
+      rgba(248, 240, 231, 0) 100%);
+}
+
+.banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1300px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.banner-breadcrumb {
+  font-size: 14px;
+  color: #555;
+  margin: 0 0 10px;
+  font-family: "Inter", sans-serif;
+}
+
+.banner-breadcrumb .crumb-sep {
+  margin: 0 6px;
+  color: #999;
+}
+
+.banner-breadcrumb .crumb-current {
+  color: #111111;
+  font-weight: 600;
+}
+
+.banner-title {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 44px;
+  color: #111111;
+  margin: 0 0 8px;
+}
+
+.banner-subtitle {
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  color: #555;
+  max-width: 480px;
+  margin: 0;
+}
+
+/* ==========================================================
+   Shop Layout — Sidebar + Main
+   ========================================================== */
+.shop-layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  min-width: 0;
+}
+
+/* ---------- Sidebar ---------- */
+.filters-sidebar {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  border: 1px solid #ececec;
+  position: sticky;
+  top: 20px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.filters-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.filters-header h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #222;
+  margin: 0;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.filter-icon {
+  color: #111111;
+}
+
+.clear-all-btn {
+  background: none;
+  border: none;
+  color: #8a5a3b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear-all-btn:hover {
+  text-decoration: underline;
+}
+
+.filter-block {
+  padding: 16px 0;
+  border-top: 1px solid #f0f0f0;
+}
+
+.filter-block:first-of-type {
+  border-top: none;
+}
+
+.filter-block-title {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #333;
+  margin: 0 0 14px;
+}
+
+/* Category / Subcategory / Color dropdowns */
+.filter-select {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #333;
+  background: #fff;
+  cursor: pointer;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #111111;
+}
+
+/* Custom price min/max inputs */
+.price-custom-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.price-custom-input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.price-custom-input:focus {
+  outline: none;
+  border-color: #111111;
+}
+
+.price-custom-input:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.price-custom-sep {
+  color: #999;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.price-apply-btn {
+  width: 100%;
+  margin-top: 10px;
+  background: #111111;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 0;
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.price-apply-btn:hover {
+  background: #000000;
+}
+
+.price-error {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #c0392b;
+  font-weight: 600;
+}
+
+/* Price slider (legacy, kept in case it's re-enabled) */
+.price-slider {
+  position: relative;
+  height: 20px;
+  margin-bottom: 6px;
+}
+
+.price-slider input[type="range"] {
+  position: absolute;
+  width: 100%;
+  top: 6px;
+  left: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+  margin: 0;
+}
+
+.price-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  pointer-events: auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #111111;
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #111111;
+}
+
+.price-slider input[type="range"]::-moz-range-thumb {
+  pointer-events: auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #111111;
+  cursor: pointer;
+  border: 2px solid #fff;
+}
+
+.price-slider input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  background: #e6ddd0;
+  border-radius: 2px;
+}
+
+.price-values {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #666;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.price-presets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.preset-btn {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 8px 6px;
+  font-size: 12.5px;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.preset-btn:hover {
+  border-color: #111111;
+  color: #111111;
+}
+
+.preset-btn.active {
+  background: #111111;
+  border-color: #111111;
+  color: #fff;
+}
+
+/* Category checkboxes */
+.category-checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.category-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #444;
+  cursor: pointer;
+}
+
+.category-checkbox input {
+  accent-color: #111111;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.view-more-btn {
+  margin-top: 12px;
+  background: none;
+  border: none;
+  color: #111111;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.fabric-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.fabric-toggle .filter-block-title {
+  margin: 0;
+}
+
+.fabric-plus {
+  font-size: 18px;
+  color: #111111;
+  font-weight: 700;
+}
+
+.fabric-toggle+.category-checkbox-list {
+  margin-top: 14px;
+}
+
+/* ---------- Main content ---------- */
+.shop-main {
+  min-width: 0;
+  /* required so this column can shrink instead of overflowing */
+}
+
+.shop-main-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.shop-title {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 30px;
+  color: #333;
+  margin: 0 0 4px;
+}
+
+.shop-count {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  color: #777;
+  margin: 0;
+}
+
+.shop-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.sort-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #444;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sort-control select {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #333;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* Category pills row */
+.category-filter-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  min-width: 0;
+  /* lets the pill row below shrink+scroll instead of overflowing the page */
+}
+
+.pill-scroll-btn {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  background: #fff;
+  font-size: 18px;
+  color: #444;
+  cursor: pointer;
+}
+
+.category-filter {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+  min-width: 0;
+}
+
+.category-filter::-webkit-scrollbar {
+  display: none;
+}
+
+.category-btn {
+  background: white;
+  border: 2px solid #e0e0e0;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #666;
+  flex-shrink: 0;
+}
+
+.category-btn:hover {
+  border-color: #111111;
+  color: #111111;
+  transform: translateY(-2px);
+}
+
+.category-btn.active {
+  background: linear-gradient(135deg, #8a5a3b 0%, #111111 100%);
+  color: white;
+  border-color: transparent;
+}
+
+/* ==========================================================
+   Product Grid (layout only — cards style themselves)
+   ========================================================== */
+.loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0px;
+}
+
+.product-grid {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease-in-out;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: min-content;
+  /* rows size to content, not the tallest sibling */
+  align-items: start;
+  /* stops cards from stretching to fill the row */
+  gap: 28px;
+  animation: fadeIn 0.6s ease;
+  padding-bottom: 20px;
+}
+
+.product-grid.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.no-products {
+  text-align: center;
+  padding: 48px;
+  color: #666;
+  font-size: 20px;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.pagination button {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  color: #444;
+  cursor: pointer;
+}
+
+.pagination button.active {
+  background: #111111;
+  border-color: #111111;
+  color: #fff;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ==========================================================
+   Search bar (kept for pages that mount it elsewhere)
+   ========================================================== */
+.search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 15px;
+  padding: 9.6px 29.2px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  width: 50%;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+}
+
+.search-bar:focus-within {
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(1.02);
+}
+
+.search-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #222;
+  width: 100%;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.search-input::placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.search-button {
+  background: rgba(255, 255, 255, 0.4);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.search-button:hover {
+  background: rgba(255, 255, 255, 0.6);
+  transform: scale(1.15);
+}
+
+.search-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 0px;
+}
+
+/* ==========================================================
+   Responsive
+   ========================================================== */
+@media (max-width: 1024px) {
+  .product-container {
+    padding: 0 16px;
+  }
+
+  .shop-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .banner-title {
+    font-size: 36px;
+  }
+}
+
+/* ==========================================================
+   Responsive — Mobile
+   ========================================================== */
+
+/* Keeps any image inside a grid card from stretching tall on
+   narrow mobile columns, no matter how the card component
+   itself is styled. */
+.product-grid img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  /* adjust to match your actual product photo ratio */
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .shop-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filters-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .saree-banner {
+    height: 200px;
+  }
+
+  .banner-title {
+    font-size: 28px;
+  }
+
+  .banner-subtitle {
+    font-size: 14px;
+  }
+
+  .shop-title {
+    font-size: 24px;
+  }
+
+  .category-btn {
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: min-content;
+    align-items: start;
+    gap: 12px;
+  }
+
+  .no-products {
+    font-size: 18px;
+    padding: 36px;
+  }
+
+  .search-wrapper {
+    padding: 10px 0px;
+    gap: 10px;
+  }
+
+  .search-bar {
+    width: 100%;
+  }
+
+  .product-image-container {
+    height: 220px;
+  }
+}
+
+@media (max-width: 420px) {
+  .banner-title {
+    font-size: 22px;
+  }
+
+  .banner-subtitle {
+    font-size: 13px;
+    max-width: 100%;
+  }
+
+  .shop-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .category-filter {
+    padding: 4px 0;
+  }
+
+  .category-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .product-container {
+    padding: 0px 10px;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: min-content;
+    align-items: start;
+    gap: 10px;
+  }
+
+  .no-products {
+    font-size: 16px;
+    padding: 28px;
+  }
+}

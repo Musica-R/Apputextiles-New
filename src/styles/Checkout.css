@@ -1,0 +1,419 @@
+.checkout-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 60px 20px;
+}
+
+.checkout-title {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    letter-spacing: 1px;
+    color: #111111;
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.checkout-form,
+.checkout-summary {
+    background: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.checkout-summary {
+    position: sticky;
+    top: 24px;
+}
+
+.checkout-form h4,
+.checkout-summary h4 {
+    margin-bottom: 14px;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    letter-spacing: 1px;
+    color: #111111;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.checkout-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.checkout-row input {
+    margin-bottom: 12px;
+}
+
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+}
+
+.payment-option input {
+    width: auto;
+    margin: 0;
+}
+
+.checkout-error {
+    color: #b3261e;
+    background: #fdecea;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.whatsapp-btn {
+    width: 100%;
+    padding: 14px;
+    background: #111111;
+    color: #fff;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s ease;
+}
+
+.whatsapp-btn:hover:not(:disabled) {
+    background: #8a5a3b;
+}
+
+.whatsapp-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.whatsapp-btn.paid {
+    background: #2e7d32;
+}
+
+.whatsapp-btn.paid:hover:not(:disabled) {
+    background: #388e3c;
+}
+
+/* Order Summary */
+.summary-items {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 340px;
+    overflow-y: auto;
+    margin-bottom: 14px;
+}
+
+.summary-item {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 12px;
+    align-items: center;
+}
+
+.summary-image {
+    width: 56px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.summary-item-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.summary-item-qty {
+    font-size: 13px;
+    color: #777;
+}
+
+.summary-item-subtotal {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111111;
+    white-space: nowrap;
+}
+
+.summary-divider {
+    height: 1px;
+    background: #eee;
+    margin: 12px 0;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    color: #111111;
+}
+
+/* ===== Order Success Popup (oc- prefix) ===== */
+.oc-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+    animation: oc-fade-in 0.25s ease;
+}
+
+.oc-popup {
+    width: 100%;
+    max-width: 400px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px 26px 26px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    animation: oc-pop-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.oc-check {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 16px;
+}
+
+.oc-check-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.oc-check-circle {
+    stroke: #2e7d32;
+    stroke-width: 3;
+    stroke-dasharray: 151;
+    stroke-dashoffset: 151;
+    animation: oc-draw 0.6s ease forwards;
+}
+
+.oc-check-mark {
+    stroke: #2e7d32;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    animation: oc-draw 0.4s ease 0.5s forwards;
+}
+
+.oc-title {
+    margin: 0 0 8px;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    letter-spacing: 1px;
+    font-size: 22px;
+    color: #111111;
+}
+
+.oc-text {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+}
+
+.oc-details {
+    background: #f9f6f1;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+}
+
+.oc-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #555;
+    padding: 4px 0;
+}
+
+.oc-detail-row strong {
+    color: #111111;
+    word-break: break-all;
+    text-align: right;
+}
+
+.oc-countdown {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: #555;
+}
+
+.oc-countdown span {
+    display: inline-block;
+    min-width: 14px;
+    font-weight: bold;
+    color: #111111;
+}
+
+.oc-progress {
+    height: 5px;
+    background: #eee;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.oc-progress-bar {
+    height: 100%;
+    width: 100%;
+    background: #111111;
+    border-radius: 999px;
+    transform-origin: left;
+    animation: oc-shrink 5s linear forwards;
+}
+
+.oc-btn {
+    width: 100%;
+    padding: 12px;
+    background: #25d366;
+    color: #fff;
+    font-size: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.oc-btn:hover {
+    background: #1ebe5b;
+}
+
+@keyframes oc-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes oc-pop-in {
+    from { opacity: 0; transform: scale(0.85) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes oc-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes oc-shrink {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .checkout-container {
+        padding: 50px 16px;
+    }
+    .checkout-grid {
+        gap: 18px;
+    }
+    .checkout-title {
+        font-size: 26px;
+    }
+}
+
+/* Mobile - stack, summary on top, sticky removed */
+@media (max-width: 768px) {
+    .checkout-grid {
+        grid-template-columns: 1fr;
+    }
+    .checkout-summary {
+        position: static;
+        order: -1;
+    }
+    .checkout-form,
+    .checkout-summary {
+        padding: 18px;
+    }
+    .checkout-title {
+        font-size: 24px;
+    }
+}
+
+/* Small phones - perfected spacing */
+@media (max-width: 420px) {
+    .checkout-container {
+        padding: 70px 12px;
+    }
+    .checkout-title {
+        font-size: 21px;
+        margin-bottom: 18px;
+    }
+    .checkout-form h4,
+    .checkout-summary h4 {
+        font-size: 17px;
+    }
+    .checkout-row {
+        grid-template-columns: 1fr;
+    }
+    .summary-image {
+        width: 48px;
+        height: 60px;
+    }
+    .summary-item-name {
+        font-size: 13px;
+    }
+    .summary-total {
+        font-size: 16px;
+    }
+    .whatsapp-btn {
+        padding: 12px;
+        font-size: 15px;
+    }
+    .oc-popup {
+        padding: 26px 18px 20px;
+    }
+    .oc-title {
+        font-size: 19px;
+    }
+}
