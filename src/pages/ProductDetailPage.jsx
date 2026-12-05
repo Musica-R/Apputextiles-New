@@ -31,6 +31,32 @@ const parseSizes = (raw) =>
 
 const API_URL = process.env.REACT_APP_API_URL || "https://mannered-firebrick-lobster-67.hostingersite.com";
 
+// /products/get-products only returns the first page of the catalog, so
+// products that sit on later pages (e.g. some Trending / Bestseller items)
+// were "not found". The shop grid loads every page of /products/get-sarees,
+// so the detail page does the same.
+const DETAIL_PAGE_SIZE = 12;
+const fetchAllProducts = async () => {
+  const firstRes = await fetch(
+    `${API_URL}/products/get-sarees?page=1&limit=${DETAIL_PAGE_SIZE}`
+  );
+  if (!firstRes.ok) throw new Error("API response not OK");
+  const firstData = await firstRes.json();
+
+  let combined = Array.isArray(firstData.products) ? firstData.products : [];
+  const totalPages = firstData.totalPages ?? 1;
+
+  for (let p = 2; p <= totalPages; p++) {
+    const res = await fetch(
+      `${API_URL}/products/get-sarees?page=${p}&limit=${DETAIL_PAGE_SIZE}`
+    );
+    if (!res.ok) continue;
+    const data = await res.json();
+    if (Array.isArray(data.products)) combined = combined.concat(data.products);
+  }
+  return combined;
+};
+
 const LOW_STOCK_THRESHOLD = 5;
 
 const isGold = (product) => product.category?.category?.toLowerCase() === "gold";
@@ -65,12 +91,8 @@ const ProductDetailPage = () => {
     const fetchProduct = async () => {
       try {
         setLoading(true);
-        const res = await fetch(`${API_URL}/products/get-products`);
-        if (!res.ok) throw new Error("API response not OK");
-        const data = await res.json();
-        const found = Array.isArray(data.products)
-          ? data.products.find((p) => String(p.id) === String(id))
-          : null;
+        const all = await fetchAllProducts();
+        const found = all.find((p) => String(p.id) === String(id)) || null;
         if (!cancelled) setCurrentProduct(found || null);
       } catch (err) {
         console.error("Failed to load product:", err);
@@ -101,15 +123,11 @@ const ProductDetailPage = () => {
     const fetchRelated = async () => {
       try {
         setRelatedLoading(true);
-        const res = await fetch(`${API_URL}/products/get-products`);
-        if (!res.ok) throw new Error("API response not OK");
-        const data = await res.json();
+        const all = await fetchAllProducts();
 
-        const pool = Array.isArray(data.products)
-          ? data.products.filter(
-            (p) => p.status === "active" && !isGold(p) && p.id !== currentProduct.id
-          )
-          : [];
+        const pool = all.filter(
+          (p) => p.status === "active" && !isGold(p) && p.id !== currentProduct.id
+        );
 
         const shuffled = [...pool].sort(() => Math.random() - 0.5);
         if (!cancelled) setRelatedProducts(shuffled.slice(0, 5));
