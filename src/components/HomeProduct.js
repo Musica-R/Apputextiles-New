@@ -165,7 +165,7 @@ const HomeProduct = () => {
                     className="product-image"
                   />
                   <div className="hover-overlay">
-                    <Link to={`/product`}>
+                    <Link to={`/product/${product.id}`}>
                       <button className="view-product-btn">View Product</button>
                     </Link>
                   </div>
@@ -281,7 +281,7 @@ const HomeProduct = () => {
                       className="product-image"
                     />
                     <div className="hover-overlay">
-                      <Link to={`/product`}>
+                      <Link to={`/product/${product.id}`}>
                         <button className="view-product-btn">View Product</button>
                       </Link>
                     </div>
