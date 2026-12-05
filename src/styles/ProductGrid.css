@@ -697,6 +697,12 @@
 
   .filters-sidebar {
     position: static;
+    order: 2; /* filters go below the products on mobile */
+    margin-top: 24px;
+  }
+
+  .shop-main {
+    order: 1; /* products first on mobile */
   }
 }
 
